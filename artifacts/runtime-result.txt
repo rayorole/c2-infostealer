@@ -1,0 +1,12 @@
+DONE 
+﻿implant.exe version_exit=0 version_out=1.0.0
+implant.exe run_exited=True exit_code=0 elapsed=42s log=2026/12/21 08:53:05 harvest complete: 71 artifacts, 0 failed uploads
+implant-garbled.exe version_exit=0 version_out=1.0.0
+implant-garbled.exe run_exited=True exit_code=0 elapsed=36s log=2026/12/21 08:53:32 harvest complete: 71 artifacts, 0 failed uploads
+implant-garbled-upx.exe version_exit=0 version_out=1.0.0
+implant-garbled-upx.exe run_exited=True exit_code=0 elapsed=57s log=2026/12/21 08:54:34 harvest complete: 71 artifacts, 0 failed uploads
+implant-stealth.exe version_exit=0 version_out=1.0.0
+implant-stealth.exe run_exited=True exit_code=0 elapsed=38s log=2026/12/21 08:55:20 harvest complete: 71 artifacts, 0 failed uploads
+implant-stealth-upx.exe version_exit=0 version_out=1.0.0
+implant-stealth-upx.exe run_exited=True exit_code=0 elapsed=37s log=2026/12/21 08:56:01 harvest complete: 71 artifacts, 0 failed uploads
+RUNTIME_TEST_DONE

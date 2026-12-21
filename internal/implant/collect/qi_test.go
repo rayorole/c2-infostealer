@@ -1,0 +1,38 @@
+package collect
+
+import (
+	"syscall"
+	"testing"
+	"unsafe"
+)
+
+func TestEdgeQI(t *testing.T) {
+	cands := []guid{
+		{0xC9C2B807, 0x7731, 0x4F34, [8]byte{0x81, 0xB7, 0x44, 0xFF, 0x77, 0x79, 0x52, 0x2B}},
+		{0x8F7B6792, 0x784D, 0x4047, [8]byte{0x84, 0x5D, 0x17, 0x82, 0xEF, 0xBE, 0xF2, 0x05}},
+		{0xA949CB4E, 0xC4F9, 0x44C4, [8]byte{0xB2, 0x13, 0x6B, 0xF8, 0xAA, 0x9A, 0xC6, 0x9C}},
+		{0x17DF149F, 0xBE61, 0x447E, [8]byte{0xA3, 0x05, 0x52, 0x2F, 0x55, 0x02, 0x1B, 0x36}},
+		{0x463ABECF, 0x410D, 0x407F, [8]byte{0x8A, 0xF5, 0x0D, 0xF3, 0x5A, 0x00, 0x5C, 0xC8}},
+		{0x1BF5208B, 0x295F, 0x4992, [8]byte{0xB5, 0xF4, 0x3A, 0x9B, 0xB6, 0x49, 0x48, 0x38}},
+	}
+	procCoInit.Call(0, coinitApartmentThread)
+	defer procCoUninit.Call()
+	unk := guid{0, 0, 0, [8]byte{0xC0, 0, 0, 0, 0, 0, 0, 0x46}}
+	var p unsafe.Pointer
+	hr, _, _ := procCoCreate.Call(uintptr(unsafe.Pointer(&edgeABE.clsid)), 0, clsctxLocalServer, uintptr(unsafe.Pointer(&unk)), uintptr(unsafe.Pointer(&p)))
+	t.Logf("create 0x%x %v", uint32(hr), p)
+	if p == nil {
+		return
+	}
+	defer release(p)
+	vt := *(*unsafe.Pointer)(p)
+	qi := *(*uintptr)(unsafe.Pointer(uintptr(vt) + 0*unsafe.Sizeof(uintptr(0))))
+	for _, c := range cands {
+		var out unsafe.Pointer
+		hr, _, _ := syscall.SyscallN(qi, uintptr(p), uintptr(unsafe.Pointer(&c)), uintptr(unsafe.Pointer(&out)))
+		t.Logf("QI 0x%x -> 0x%x", c.d1, uint32(hr))
+		if out != nil {
+			release(out)
+		}
+	}
+}

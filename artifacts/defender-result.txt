@@ -1,0 +1,43 @@
+﻿=== DEFENDER STATUS (start) ===
+=== VARIANT: implant.exe ===
+exists_after_copy=True size=10278912
+scan_exit=0
+scan_output=Scan starting... | Scan finished. | Scanning C:\C2Test\defender\implant.exe found no threats.
+exists_after_scan=True
+run_exited=False exit_code=
+run_log=<empty>
+threat=none
+=== VARIANT: implant-garbled.exe ===
+exists_after_copy=True size=19642368
+scan_exit=0
+scan_output=Scan starting... | Scan finished. | Scanning C:\C2Test\defender\implant-garbled.exe found no threats.
+exists_after_scan=True
+run_exited=False exit_code=
+run_log=<empty>
+threat=none
+=== VARIANT: implant-garbled-upx.exe ===
+exists_after_copy=True size=6418432
+scan_exit=0
+scan_output=Scan starting... | Scan finished. | Scanning C:\C2Test\defender\implant-garbled-upx.exe found no threats.
+exists_after_scan=True
+run_exited=False exit_code=
+run_log=<empty>
+threat=none
+=== VARIANT: implant-stealth.exe ===
+exists_after_copy=True size=19771392
+scan_exit=0
+scan_output=Scan starting... | Scan finished. | Scanning C:\C2Test\defender\implant-stealth.exe found no threats.
+exists_after_scan=True
+run_exited=False exit_code=
+run_log=<empty>
+threat=none
+=== VARIANT: implant-stealth-upx.exe ===
+exists_after_copy=True size=6451200
+scan_exit=0
+scan_output=Scan starting... | Scan finished. | Scanning C:\C2Test\defender\implant-stealth-upx.exe found no threats.
+exists_after_scan=True
+run_exited=False exit_code=
+run_log=<empty>
+threat=none
+=== DEFENDER STATUS (end) ===
+DEFENDER_TEST_DONE

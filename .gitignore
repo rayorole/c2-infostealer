@@ -1,0 +1,10 @@
+bin/
+data/
+web/node_modules/
+web/dist/assets/
+.tmp/
+*.log
+.env
+
+*.pid
+*.tsbuildinfo
